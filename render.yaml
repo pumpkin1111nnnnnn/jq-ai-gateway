@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: jq-ai-gateway
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: AI_MODEL
+        value: gpt-5.6-sol
+      - key: AI_UPSTREAM
+        value: https://www.micuapi.ai/v1/chat/completions
+      - key: RATE_PER_MIN
+        value: "20"
+      # key 不写进文件，在 Render 控制台的 Environment 面板里填
+      - key: AI_API_KEY
+        sync: false
